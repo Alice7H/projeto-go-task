@@ -4,3 +4,25 @@
 html {
   font-family: "Archivo", sans-serif;
 }
+
+@theme {
+  --color-heading: #080B12;
+  --color-paragraph: #374151;
+  --color-span: #9CA3AF;
+  --color-placeholder: #89919F;
+  --color-invert: #FFFFFF;
+
+  --color-background-light: #FFFFFF;
+  --color-background-dark: #D7D8D8;
+  --color-background-surface: #FAFAFA;
+
+  --color-accent-brand: #2A89EF;
+  --color-accent-brand-light: #ECF4FE;
+  --color-accent-brand-dark: #0A53A1;
+  --color-accent-red: #E61E32;
+  --color-accent-green: #15BE78;
+  --color-accent-orange: #FF850A;
+
+  --color-border-dark: #636D7E;
+  --color-border-light: #D1D5DB;
+}
