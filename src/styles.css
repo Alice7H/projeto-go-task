@@ -26,3 +26,9 @@ html {
   --color-border-dark: #636D7E;
   --color-border-light: #D1D5DB;
 }
+
+@utility scrollbar-hidden {
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
