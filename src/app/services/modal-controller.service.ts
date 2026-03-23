@@ -11,7 +11,7 @@ export class ModalControllerService {
   private readonly _dialog= inject(Dialog);
   private readonly modalSizeOptions = {
     maxWidth: '620px',
-    height: '95%',
+    width: '95%',
   };
 
   openNewTaskModal() {
