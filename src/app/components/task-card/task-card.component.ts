@@ -11,6 +11,8 @@ export class TaskCardComponent {
   private readonly _modalControllerService = inject(ModalControllerService);
   
   openEditTaskModal(){
-    this._modalControllerService.openEditTaskModal();
+    this._modalControllerService.openEditTaskModal({
+      name: 'Nome da tarefa', description: 'Descrição da tarefa'
+    });
   }
 }
