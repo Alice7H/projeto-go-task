@@ -1,4 +1,8 @@
-<form class="rounded-xl overflow-hidden bg-invert" [formGroup]="taskForm" (ngSubmit)="onFormSubmit()">
+<form 
+  class="rounded-xl overflow-hidden bg-invert" 
+  [formGroup]="taskForm" 
+  (ngSubmit)="onFormSubmit()"
+>
   <div class="flex gap-1 items-center p-4">
     <img src="./images/icon-new-task.svg" alt="Create or edit task">
     <h1 class="font-semibold text-lg">
@@ -15,7 +19,11 @@
         placeholder="Descreva o que deverá ser feito" 
         formControlName="name"
       />
-      <p class="font-semibold text-sm text-red-500">O campo é obrigatório e precisa ter no mínimo 10 caracteres.</p>
+      @if(taskForm.get('name')?.touched && taskForm.get('name')?.invalid){
+        <p class="font-semibold text-sm text-red-500">
+          O campo é obrigatório e precisa ter no mínimo 10 caracteres.
+        </p>
+      }
     </div>
     <div>
       <p class="font-semibold text-sm mb-2">Descrição</p>
@@ -25,7 +33,12 @@
         placeholder="Adicione uma descrição" 
         formControlName="description" 
       />
-      <p class="font-semibold text-sm text-red-500">O campo é obrigatório e precisa ter no mínimo 10 caracteres.</p>
+      
+      @if(taskForm.get('description')?.touched && taskForm.get('description')?.invalid){
+        <p class="font-semibold text-sm text-red-500">
+          O campo é obrigatório e precisa ter no mínimo 10 caracteres.
+        </p>
+      }
     </div>
     <div class="p-4 flex justify-end gap-2">
       <button 
