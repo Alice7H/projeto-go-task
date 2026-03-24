@@ -1,35 +1,59 @@
 <div class="p-3 mb-6 flex overflow-x-auto scrollbar-hidden">
-  <div class="flex-1 py-3 px-6 min-w-60 flex flex-col gap-6">
+  <div 
+    class="flex-1 py-3 px-6 min-w-60 flex flex-col gap-6"
+    cdkDropList
+    #todoListCdkDropList="cdkDropList"
+    [cdkDropListData]="todoTasks"
+    [cdkDropListConnectedTo]="[doingListCdkDropList, doneListCdkDropList]"
+    (cdkDropListDropped)="drop($event)"
+    
+  >
     <div class="py-2 border-b border-placeholder flex items-center gap-1">
       <h1 class="font-bold text-2xl text-heading">A fazer</h1>
       <span class="font-semibold text-invert text-xs rounded-xl bg-heading py-1 px-2">1</span>
     </div>
     <div class="flex flex-col gap-4">
-      <!-- Tarefa -->
-      <app-task-card />    
-      <app-task-card />    
-      <app-task-card />    
+      @for(todoTask of todoTasks; track todoTask.id){
+        <app-task-card cdkDrag />    
+      }    
     </div>
   </div>
 
-  <div class="flex-1 py-3 px-6 min-w-60 flex flex-col gap-6">
+  <div 
+    class="flex-1 py-3 px-6 min-w-60 flex flex-col gap-6"
+    cdkDropList
+    #doingListCdkDropList="cdkDropList"
+    [cdkDropListData]="doingTasks"
+    [cdkDropListConnectedTo]="[todoListCdkDropList, doneListCdkDropList]"
+    (cdkDropListDropped)="drop($event)"
+  >
     <div class="py-2 border-b border-placeholder flex items-center gap-1">
       <h1 class="font-bold text-2xl text-heading">Fazendo</h1>
       <span class="font-semibold text-invert text-xs rounded-xl bg-accent-orange py-1 px-2">1</span>
     </div>
     <div class="flex flex-col gap-4">
-      <app-task-card />    
-      <app-task-card />
+      @for(doingTask of doingTasks; track doingTask.id) {
+        <app-task-card cdkDrag />    
+      }
     </div>
   </div>
   
- <div class="flex-1 py-3 px-6 min-w-60 flex flex-col gap-6">
+ <div 
+    class="flex-1 py-3 px-6 min-w-60 flex flex-col gap-6"
+    cdkDropList
+    #doneListCdkDropList="cdkDropList"
+    [cdkDropListData]="doneTasks"
+    [cdkDropListConnectedTo]="[todoListCdkDropList, doingListCdkDropList]"
+    (cdkDropListDropped)="drop($event)"
+  >
     <div class="py-2 border-b border-placeholder flex items-center gap-1">
       <h1 class="font-bold text-2xl text-heading">Concluído</h1>
       <span class="font-semibold text-invert text-xs rounded-xl bg-accent-green py-1 px-2">1</span>
     </div>
     <div class="flex flex-col gap-4">
-      <app-task-card />
+      @for(doneTask of doneTasks; track doneTask.id){
+        <app-task-card cdkDrag />
+      }
     </div>
   </div>
 </div>
