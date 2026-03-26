@@ -36,11 +36,13 @@ export class TaskCardComponent {
   }
 
   openTaskCommentsModal(){
-    this.task.comments = [
-      {id: '123', description: 'meu comentário 1', datetime: new Date() },
-      {id: '123', description: 'meu comentário 2', datetime: new Date() },
-    ];
+    const dialogRef = this._modalControllerService.openTaskCommentsModal(this.task); 
 
-    this._modalControllerService.openTaskCommentsModal(this.task); 
+     dialogRef.closed.subscribe((taskCommentsChanged)=> {
+        if(taskCommentsChanged){
+          //atualizar a lista de comentários de serviço
+          this._taskService.updateTaskComments(this.task.id, this.task.status, this.task.comments)
+        }
+     });
   }
 }
