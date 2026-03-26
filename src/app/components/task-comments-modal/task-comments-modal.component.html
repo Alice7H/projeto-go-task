@@ -22,10 +22,22 @@
           <input class="rounded-lg border border-border-light p-3 bg-invert flex-1 text-sm text-paragraph font-light placeholder:text-placeholder" 
             type="text" 
             placeholder="Adicione um comentário"
-          />
-          <p class="font-semibold text-sm text-accent-red">O campo é obrigatório.</p>
+            [formControl]="commentControl"
+          />     
         </div>
-        <button class="py-3 px-4 bg-accent-brand rounded-xl text-sm text-invert font-semibold cursor-pointer active:translate-y-1 transition-transform duration-75 shadow-md shadow-accent-brand/50" type="submit">Adicionar</button>
+        <button 
+          class="{{`
+            py-3 px-4 rounded-xl text-sm text-invert font-semibold cursor-pointer 
+            ${commentControl.invalid 
+            ? 'bg-background-dark' 
+            : 'bg-accent-brand active:translate-y-1 transition-transform duration-75 shadow-md shadow-accent-brand/50'}
+          `}}"   
+          [disabled]="commentControl.invalid"
+          (click)="onAddComment()"
+          >
+           
+          Adicionar
+        </button>
       </div>
 
       <div class="flex flex-col gap-5 overflow-scroll max-h-44 scrollbar-hidden">
