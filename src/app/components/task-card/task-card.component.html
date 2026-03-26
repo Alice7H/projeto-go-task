@@ -6,7 +6,7 @@
   <p class="font-light text-paragraph text-sm">{{task.description}}</p>
   <div class="flex items-center gap-1">
     <img src="./images/icon-comments.svg" alt="Comments">
-    <p class="font-semibold text-xs text-accent-brand underline underline-offset-2 cursor-pointer">
+    <p class="font-semibold text-xs text-accent-brand underline underline-offset-2 cursor-pointer" (click)="openTaskCommentsModal()">
       {{task.comments.length}} 
       {{task.comments.length > 1 ? 'Comentários' : 'Comentário'}}
     </p>
