@@ -1,5 +1,6 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, Input } from '@angular/core';
 import { ModalControllerService } from '../../services/modal-controller.service';
+import { ITask } from '../../interfaces/task.interface';
 
 @Component({
   selector: 'app-task-card',
@@ -9,7 +10,8 @@ import { ModalControllerService } from '../../services/modal-controller.service'
 })
 export class TaskCardComponent {
   private readonly _modalControllerService = inject(ModalControllerService);
-  
+  @Input({ required: true}) task!: ITask;
+
   openEditTaskModal(){
     const dialogRef = this._modalControllerService.openEditTaskModal({
       name: 'Nome da tarefa', description: 'Descrição da tarefa'
