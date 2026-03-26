@@ -1,7 +1,7 @@
 <div class="bg-background-surface p-3 rounded-xl cursor-grab flex flex-col gap-3">
   <div class="flex gap-1">
     <p class="font-bold">{{task.name}}</p>
-    <img class="self-start cursor-pointer ml-auto" src="./images/icon-delete.svg" alt="Remove">
+    <img class="self-start cursor-pointer ml-auto" src="./images/icon-delete.svg" alt="Remove" (click)="deleteTask()">
   </div>
   <p class="font-light text-paragraph text-sm">{{task.description}}</p>
   <div class="flex items-center gap-1">
