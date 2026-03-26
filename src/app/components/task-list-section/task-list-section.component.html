@@ -21,7 +21,7 @@
   >
     <div class="py-2 border-b border-placeholder flex items-center gap-1">
       <h1 class="font-bold text-2xl text-heading">A fazer</h1>
-      <span class="font-semibold text-invert text-xs rounded-xl bg-heading py-1 px-2">1</span>
+      <span class="font-semibold text-invert text-xs rounded-xl bg-heading py-1 px-2">{{todoTasks.length}}</span>
     </div>
     <div class="flex flex-col gap-4">
       @for(todoTask of todoTasks; track todoTask.id){
@@ -41,7 +41,7 @@
   >
     <div class="py-2 border-b border-placeholder flex items-center gap-1">
       <h1 class="font-bold text-2xl text-heading">Fazendo</h1>
-      <span class="font-semibold text-invert text-xs rounded-xl bg-accent-orange py-1 px-2">1</span>
+      <span class="font-semibold text-invert text-xs rounded-xl bg-accent-orange py-1 px-2">{{doingTasks.length}}</span>
     </div>
     <div class="flex flex-col gap-4">
       @for(doingTask of doingTasks; track doingTask.id) {
@@ -61,7 +61,7 @@
   >
     <div class="py-2 border-b border-placeholder flex items-center gap-1">
       <h1 class="font-bold text-2xl text-heading">Concluído</h1>
-      <span class="font-semibold text-invert text-xs rounded-xl bg-accent-green py-1 px-2">1</span>
+      <span class="font-semibold text-invert text-xs rounded-xl bg-accent-green py-1 px-2">{{doneTasks.length}}</span>
     </div>
     <div class="flex flex-col gap-4">
       @for(doneTask of doneTasks; track doneTask.id){
