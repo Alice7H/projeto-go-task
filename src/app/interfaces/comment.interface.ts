@@ -1,5 +1,5 @@
 export interface IComment {
   id: string;
   description: string;
-  datetime: Date;
+  createdAt: Date;
 }

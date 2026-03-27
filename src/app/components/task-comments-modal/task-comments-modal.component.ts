@@ -1,13 +1,15 @@
 import { DIALOG_DATA, DialogRef } from '@angular/cdk/dialog';
-import { Component, ElementRef, inject, ViewChild } from '@angular/core';
+import { Component, computed, ElementRef, inject, ViewChild } from '@angular/core';
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { generateUniqueIdWithTimestamp } from '../../utils/generate-unique-id-with-timestamp';
 import { IComment } from '../../interfaces/comment.interface';
 import { ITask } from '../../interfaces/task.interface';
+import { TimeAgoPipe } from '../../pipes/time-ago.pipe';
+import { TimeService } from '../../services/time.service';
 
 @Component({
   selector: 'app-task-comments-modal',
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, TimeAgoPipe],
   templateUrl: './task-comments-modal.component.html',
   styleUrl: './task-comments-modal.component.css'
 })
@@ -19,6 +21,7 @@ export class TaskCommentsModalComponent {
 
   readonly _task: ITask = inject(DIALOG_DATA);
   readonly _dialogRef: DialogRef<boolean> = inject(DialogRef)
+  readonly _timeService: TimeService = inject(TimeService);
 
   onAddComment(){
     console.log('Comentário: ', this.commentControl.value);
@@ -26,7 +29,7 @@ export class TaskCommentsModalComponent {
     const newComment: IComment = {
       id: generateUniqueIdWithTimestamp(),
       description: this.commentControl.value ? this.commentControl.value : '',
-      datetime: new Date(),
+      createdAt: new Date(),
     }
 
     // adicionar o novo comentário no início da lista de comentários da tarefa
