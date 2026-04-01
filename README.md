@@ -120,7 +120,7 @@
   
   Faremos isso de forma centralizada, utilizando um service para gerenciar essa lógica, em vez de deixá-la espalhada pelos componentes. Isso facilita a manutenção e evita duplicação de código.
 
-
+```
   appComponent 
     -> HeaderComponent
     -> MainComponent
@@ -134,6 +134,7 @@
         -> TaskCardComponent
           - TaskService (edit and remove task)
           - ModalControllerService (open modal)
+```
           
   ## Criando a lógica dos componentes
 
